@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formuła 1 – Sezon 2025 (Aktualizacja)</title>
+</head>
+<body>
+    <header>
+        <h1>Świat Formuły 1 – Sezon 2025 (Aktualne Wyniki)</h1>
+        <nav>
+            <ul>
+                <li><a href="#teams">Zespoły</a></li>
+                <li><a href="#drivers">Kierowcy</a></li>
+                <li><a href="#calendar">Kalendarz</a></li>
+            </ul>
+        </nav>
+    </header>
+    <style>
+        /* Import czcionki dla lepszego wrażenia */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        /* Reset podstawowych stylów */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', Arial, sans-serif;
+        }
+
+        /* Body */
+        body {
+            background-color: #111; /* Bardzo ciemne tło */
+            color: #f1f1f1; /* Jasny tekst */
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        header {
+            background-color: #e10600; /* Klasyczna czerwień F1 */
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Subtelny cień */
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Nawigacja */
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            text-decoration: none;
+        }
+
+        /* Main sections */
+        main {
+            padding: 40px 5%; /* Większy padding po bokach */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section {
+            margin-bottom: 50px;
+            background-color: #1a1a1a; /* Nieco jaśniejsze tło dla sekcji */
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+        }
+
+        section h2 {
+            color: #e10600;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e10600;
+            padding-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        /* Stylizacja list - ogólne dla Zespołów i Kierowców */
+        .team-list, .driver-list {
+            list-style: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+        
+        /* Wzmocniony selektor dla elementów listy, aby na pewno miały ramki i tło */
+        .team-list li, .driver-list li {
+            padding: 15px;
+            margin: 0;
+            border-left: 6px solid; /* Wymuszamy, aby ramka była obecna, a kolor będzie brany z klas */
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            background-color: #222;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+        }
+
+        /* Kolory zespołów i kierowców */
+        /* Zastosowanie koloru ramki do konkretnej klasy zespołu/kierowcy */
+        .mercedes { border-color: #00d2be !important; }
+        .ferrari { border-color: #ff2800 !important; }
+        .redbull { border-color: #1e41ff !important; }
+        .mclaren { border-color: #FFD700 !important; } /* Złoty McLaren - ZMIENIONY */
+        .astonmartin { border-color: #006f62 !important; }
+        .williams { border-color: #005aff !important; }
+        .alpine { border-color: #0090ff !important; }
+        /* Specjalna obsługa dla Haasa - ramka i cień dla widoczności */
+        .haas { border-color: #ffffff !important; box-shadow: 0 0 10px rgba(255, 255, 255, 0.1); }
+        .audi { border-color: #b0b0b0 !important; }
+        .racingbulls { border-color: #4694ff !important; }
+        .cadillac { border-color: #003366 !important; }
+
+        /* Efekt hover */
+        .team-list li:hover, .driver-list li:hover {
+            background-color: #2e2e2e;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .team-list li strong, .driver-list li strong {
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* STYLY DLA ROZWIJANEGO MENU ZESPOŁU (TEAM) */
+        .team-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            padding: 0 10px;
+            margin-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .team-details.active {
+            max-height: 400px;
+            padding-top: 10px;
+        }
+
+        /* STYLY DLA ROZWIJANEGO MENU KIEROWCY (DRIVER) */
+        .driver-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            padding: 0 10px;
+            margin-top: 5px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .driver-details.active {
+            max-height: 100px;
+            padding-top: 10px;
+        }
+
+        /* Ogólne style dla tekstu wewnątrz rozwijanych menu */
+        .team-details p, .driver-details p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .team-details p strong, .driver-details p strong {
+            color: #e10600; /* Kolor nagłówków w rozwiniętej sekcji */
+            font-weight: 700;
+        }
+
+        /* Lista kalendarza wyścigów */
+        .calendar-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .calendar-list li {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-left: 5px solid #e10600;
+            transition: background-color 0.3s, transform 0.3s;
+            border-radius: 4px;
+            background-color: #222;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Efekt hover */
+        .calendar-list li:hover {
+            background-color: #2e2e2e;
+            transform: translateX(4px);
+            box-shadow: 0 2px 10px rgba(225, 6, 0, 0.2);
+        }
+
+        /* Data wyścigów — pogrubienie i kolor */
+        .calendar-list li strong {
+            color: #e10600;
+            min-width: 150px;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Media Queries dla responsywności (telefony komórkowe) */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            main {
+                padding: 20px 20px;
+            }
+            .team-list, .driver-list {
+                grid-template-columns: 1fr;
+            }
+            .calendar-list li {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .calendar-list li strong {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+
+    <main>
+        <section id="teams">
+            <h2>Zespoły F1 – Klasyfikacja Konstruktorów 2025</h2>
+            <p>Oto zaktualizowane wyniki zespołów w sezonie F1 2025 (kliknij, aby zobaczyć szczegóły):</p>
+            <ul class="team-list">
+                <li class="mclaren" data-team="mclaren">
+                    <strong>McLaren:</strong> Dominujący zespół w sezonie 2025. **Wygrali Mistrzostwa Konstruktorów!**
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Andrea Stella</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Lando Norris & Oscar Piastri</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 14</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 25</p>
+                        <p><strong>Punkty Zespołu:</strong> 756</p>
+                    </div>
+                </li>
+                <li class="mercedes" data-team="mercedes">
+                    <strong>Mercedes:</strong> Walczył o pozycję wicemistrza w sezonie, z nowym, młodym składem.
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Toto Wolff</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> George Russell</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 2</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 11</p>
+                        <p><strong>Punkty Zespołu:</strong> 431</p>
+                    </div>
+                </li>
+                <li class="redbull" data-team="redbull">
+                    <strong>Red Bull Racing:</strong> Mistrzowie Świata Kierowców w 2023 i 2024, tym razem silna walka o czołówkę.
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Christian Horner</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Max Verstappen</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 6</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 10</p>
+                        <p><strong>Punkty Zespołu:</strong> 391</p>
+                    </div>
+                </li>
+                <li class="ferrari" data-team="ferrari">
+                    <strong>Ferrari:</strong> Najstarszy i najbardziej rozpoznawalny zespół w Formule 1.
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Frédéric Vasseur</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Brak</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 9</p>
+                        <p><strong>Punkty Zespołu:</strong> 378</p>
+                    </div>
+                </li>
+                <li class="williams" data-team="williams">
+                    <strong>Williams:</strong> Historyczny zespół F1, udany sezon, który pozwolił zająć 5. miejsce w klasyfikacji.
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> James Vowles</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Brak</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 1</p>
+                        <p><strong>Punkty Zespołu:</strong> 121</p>
+                    </div>
+                </li>
+                <li class="racingbulls" data-team="racingbulls">
+                    <strong>Racing Bulls:</strong> Siostrzany zespół Red Bulla, poprawiający swoje wyniki w środku stawki.
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Laurent Mekies</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Brak</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 1</p>
+                        <p><strong>Punkty Zespołu:</strong> 90</p>
+                    </div>
+                </li>
+                <li class="haas" data-team="haas">
+                    <strong>Haas:</strong> Amerykański zespół, który zaskoczył solidną ilością punktów w sezonie.
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Ayao Komatsu</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Brak</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Punkty Zespołu:</strong> 73</p>
+                    </div>
+                </li>
+                <li class="astonmartin" data-team="astonmartin">
+                    <strong>Aston Martin:</strong> Brytyjski zespół premium, który nie spełnił oczekiwań z początku sezonu.
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Mike Krack</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Brak</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Punkty Zespołu:</strong> 72</p>
+                    </div>
+                </li>
+                <li class="audi" data-team="audi">
+                    <strong>Audi (Kick Sauber):</strong> Zespół z nową nazwą, który zbiera punkty w środku stawki.
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Andreas Seidl</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Brak</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Punkty Zespołu:</strong> 68</p>
+                    </div>
+                </li>
+                <li class="alpine" data-team="alpine">
+                    <strong>Alpine:</strong> Francuski zespół, który wciąż szuka stabilności.
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Bruno Famin</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Brak</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> 0</p>
+                        <p><strong>Punkty Zespołu:</strong> 22</p>
+                    </div>
+                </li>
+                <li class="cadillac" data-team="cadillac">
+                    <strong>Cadillac:</strong> Debiutujący zespół w F1, wprowadzający amerykańskie technologie i aspiracje do czołówki Formuły 1. (Zespół hipotetyczny, brak danych 2025).
+                    <div class="team-details">
+                        <p><strong>Dyrektor Zespołu:</strong> Mario Andretti</p>
+                        <p><strong>Kierowca ze Zwycięstwem:</strong> Nie uczestniczył</p>
+                        <p><strong>Zwycięstwa w Sezonie 2025:</strong> Nie uczestniczył</p>
+                        <p><strong>Podiów w Sezonie 2025:</strong> Nie uczestniczył</p>
+                        <p><strong>Punkty Zespołu:</strong> Nie uczestniczył</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section id="drivers">
+            <h2>Kierowcy F1 – Klasyfikacja Kierowców 2025</h2>
+            <p>Poniżej znajduje się lista wszystkich kierowców, którzy zdobyli punkty lub startowali w sezonie 2025 (kliknij, aby zobaczyć punkty):</p>
+            <ul class="driver-list">
+                <li class="mclaren" data-driver="norris">
+                    <strong>Lando Norris (McLaren):</strong> Lider mistrzostw, walczący o swój pierwszy tytuł Mistrza Świata.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 390</p>
+                    </div>
+                </li>
+                <li class="mclaren" data-driver="piastri">
+                    <strong>Oscar Piastri (McLaren):</strong> Wicelider klasyfikacji, jeden z najszybszych kierowców sezonu.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 366</p>
+                    </div>
+                </li>
+
+                <li class="redbull" data-driver="verstappen">
+                    <strong>Max Verstappen (Red Bull Racing):</strong> Wielokrotny mistrz świata, który goni czołówkę w końcówce sezonu.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 366</p>
+                    </div>
+                </li>
+                <li class="redbull" data-driver="tsunoda">
+                    <strong>Yuki Tsunoda (Red Bull Racing):</strong> Japoński kierowca, walczący o regularne punkty.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 28</p>
+                    </div>
+                </li>
+                
+                <li class="mercedes" data-driver="russell">
+                    <strong>George Russell (Mercedes):</strong> Lider zespołu, zdobywca dwóch zwycięstw w sezonie.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 294</p>
+                    </div>
+                </li>
+                <li class="mercedes" data-driver="antonelli">
+                    <strong>Kimi Antonelli (Mercedes):</strong> Młody, obiecujący talent, zdobywający sporo punktów.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 137</p>
+                    </div>
+                </li>
+
+                <li class="ferrari" data-driver="leclerc">
+                    <strong>Charles Leclerc (Ferrari):</strong> Jeden z liderów Ferrari, walczący o podia.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 226</p>
+                    </div>
+                </li>
+                <li class="ferrari" data-driver="hamilton">
+                    <strong>Lewis Hamilton (Ferrari):</strong> 7-krotny mistrz świata, nowy nabytek Ferrari.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 152</p>
+                    </div>
+                </li>
+
+                <li class="williams" data-driver="albon">
+                    <strong>Alexander Albon (Williams):</strong> Główny kierowca, który zapewnia Williamsowi punkty.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 73</p>
+                    </div>
+                </li>
+                <li class="williams" data-driver="sainz">
+                    <strong>Carlos Sainz (Williams):</strong> Weteran, który przyczynił się do udanego sezonu Williamsa.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 48</p>
+                    </div>
+                </li>
+
+                <li class="racingbulls" data-driver="hadjar">
+                    <strong>Isack Hadjar (Racing Bulls):</strong> Wszedł do F1 w trakcie sezonu i zdobył ważne punkty.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 51</p>
+                    </div>
+                </li>
+                <li class="racingbulls" data-driver="lawson">
+                    <strong>Liam Lawson (Racing Bulls):</strong> Zmiennik w składzie, który pokazał szybkie tempo i zdobył punkty.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 36</p>
+                    </div>
+                </li>
+
+                <li class="haas" data-driver="bearman">
+                    <strong>Oliver Bearman (Haas):</strong> Młody kierowca, który w swoim 1 sezonie pokazał się z dobrej strony.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 41</p>
+                    </div>
+                </li>
+                <li class="haas" data-driver="ocon">
+                    <strong>Esteban Ocon (Haas):</strong> Francuski kierowca, który zapewnia zespołowi regularne punkty.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 32</p>
+                    </div>
+                </li>
+
+                <li class="astonmartin" data-driver="alonso">
+                    <strong>Fernando Alonso (Aston Martin):</strong> Dwukrotny mistrz świata, nadal prezentujący wysokie tempo.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 40</p>
+                    </div>
+                </li>
+                <li class="astonmartin" data-driver="stroll">
+                    <strong>Lance Stroll (Aston Martin):</strong> Kanadyjski kierowca, zbierający punkty dla Astona Martina.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 32</p>
+                    </div>
+                </li>
+
+                <li class="audi" data-driver="hulkenberg">
+                    <strong>Nico Hulkenberg (Kick Sauber):</strong> Doświadczony kierowca, lider zespołu.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 49</p>
+                    </div>
+                </li>
+                <li class="audi" data-driver="bortoleto">
+                    <strong>Gabriel Bortoleto (Kick Sauber):</strong> Młodszy kierowca, Brazylijczyk, który zdobył pierwsze punkty.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 19</p>
+                    </div>
+                </li>
+                
+                <li class="alpine" data-driver="gasly">
+                    <strong>Pierre Gasly (Alpine):</strong> Jeden z kierowców Alpine, szukający lepszych wyników.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 22</p>
+                    </div>
+                </li>
+                <li class="alpine" data-driver="colapinto">
+                    <strong>Franco Colapinto (Alpine):</strong> Młody argentyński kierowca.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> 0</p>
+                    </div>
+                </li>
+
+                <li class="cadillac" data-driver="perez">
+                    <strong>Sergio Perez (Cadillac):</strong> Doświadczony kierowca,który ma pomóc w rozwoju nowego zespołu
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong> Nie uczestniczył</p>
+                    </div>
+                </li>
+                <li class="cadillac" data-driver="bottas">
+                    <strong>Valtteri Bottas (Cadillac):</strong> Fin, który ma pomóc w rozwoju nowego zespołu.
+                    <div class="driver-details">
+                        <p><strong>Punkty w Sezonie 2025:</strong>Nie uczestniczył</p>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section id="calendar">
+            <h2>Kalendarz Wyścigów F1 – Sezon 2025</h2>
+            <p>Poniżej pełny harmonogram Grand Prix w sezonie 2025 (niezmieniony):</p>
+            <ul class="calendar-list">
+                <li><strong>6‑8 marca:</strong> Australia — Melbourne </li>
+                <li><strong>13‑15 marca:</strong> Chiny — Szanghaj (Sprint) </li>
+                <li><strong>27‑29 marca:</strong> Japonia — Suzuka </li>
+                <li><strong>10‑12 kwietnia:</strong> Bahrajn — Sakhir</li>
+                <li><strong>17‑19 kwietnia:</strong> Arabia Saudyjska — Dżeda </li>
+                <li><strong>1‑3 maja:</strong> USA — Miami (Sprint) </li>
+                <li><strong>22‑24 maja:</strong> Kanada — Montreal (Sprint) </li>
+                <li><strong>5‑7 czerwca:</strong> Monako — Monako </li>
+                <li><strong>12‑14 czerwca:</strong> Hiszpania — Barcelona‑Catalunya </li>
+                <li><strong>26‑28 czerwca:</strong> Austria — Spielberg </li>
+                <li><strong>3‑5 lipca:</strong> Wielka Brytania — Silverstone (Sprint)</li>
+                <li><strong>17‑19 lipca:</strong> Belgia — Spa‑Francorchamps </li>
+                <li><strong>24‑26 lipca:</strong> Węgry — Budapeszt </li>
+                <li><strong>21‑23 sierpnia:</strong> Holandia — Zandvoort (Sprint) </li>
+                <li><strong>4‑6 września:</strong> Włochy — Monza </li>
+                <li><strong>11‑13 września:</strong> Hiszpania — Madryt</li>
+                <li><strong>24‑26 września:</strong> Azerbejdżan — Baku </li>
+                <li><strong>9‑11 października:</strong> Singapur — Singapur (Sprint) </li>
+                <li><strong>23‑25 października:</strong> USA — Austin </li>
+                <li><strong>30 października – 1 listopada:</strong> Meksyk — Meksyk City </li>
+                <li><strong>6‑8 listopada:</strong> Brazylia — Sao Paulo </li>
+                <li><strong>19‑21 listopada:</strong> USA — Las Vegas </li>
+                <li><strong>27‑29 listopada:</strong> Katar — Lusail </li>
+                <li><strong>4‑6 grudnia:</strong> Abu Dhabi — Yas Marina </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Wszystko o Formule 1 (Dane oparte na wynikach F1 2025)</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Obsługa sekcji Zespoły
+            const teamItems = document.querySelectorAll('.team-list li');
+            teamItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const details = this.querySelector('.team-details');
+                    if (details) {
+                        // Zwijanie innych otwartych sekcji zespołów
+                        teamItems.forEach(otherItem => {
+                            const otherDetails = otherItem.querySelector('.team-details');
+                            if (otherDetails && otherDetails !== details && otherDetails.classList.contains('active')) {
+                                otherDetails.classList.remove('active');
+                            }
+                        });
+                        details.classList.toggle('active');
+                    }
+                });
+            });
+
+            // Obsługa sekcji Kierowcy
+            const driverItems = document.querySelectorAll('.driver-list li');
+            driverItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const details = this.querySelector('.driver-details');
+                    if (details) {
+                        // Zwijanie innych otwartych sekcji kierowców
+                        driverItems.forEach(otherItem => {
+                            const otherDetails = otherItem.querySelector('.driver-details');
+                            if (otherDetails && otherDetails !== details && otherDetails.classList.contains('active')) {
+                                otherDetails.classList.remove('active');
+                            }
+                        });
+                        details.classList.toggle('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
